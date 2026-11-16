@@ -8,7 +8,7 @@ At the moment no gameplay elements have been created, only the basic concect and
 No instructions as of now.
 */
 
-let state = "kitchen";
+let state = "title";
 let diameter = 15;
 let itemVal = ["Empty", "Empty Cup", "Coffee", "Matcha Latte", "Hot Chocolate"];
 let whatItem = 0;
