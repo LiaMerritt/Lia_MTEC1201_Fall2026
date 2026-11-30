@@ -12,7 +12,7 @@ let state = "title";
 let diameter = 15;
 let itemVal = ["Empty", "Empty Cup", "Coffee", "Matcha Latte", "Hot Chocolate","Lemonade","Vegetable Juice","Batter","Flour", "Sugar", "Salt", "Tomato", "Egg", 
 "Milk", "Cheese", "Strawberry", "Blueberry", "Mushroom", "Lemon", "Banana", "Pizza", "Omalate", "Quiche", "Spaghetti", "Sea Salt Ice Cream", "Coffee Cake", "Mushroom Omalate",
-"Mushroom Pasta", "Strawberry Cake", "Blueberry Pie", "Berry Tart", "Lemon Cake", "Lemon Pasta", "Banana Pudding", "Banana Bread"];
+"Mushroom Pasta", "Strawberry Cake", "Blueberry Pie", "Berry Tart", "Lemon Cake", "Lemon Pasta", "Banana Pudding", "Banana Bread", "Failed Dish"];
 let whatItem = 0;
 let drinkType = ["Coffee", "Matcha", "Hot Chocolate", "Lemonade", "Vegetable Juice"];
 let whatDType = 0;
@@ -21,12 +21,28 @@ let menuSlot = 0;
 let slotVal = [itemVal[0], itemVal[0], itemVal[0], itemVal[0], itemVal[0], itemVal[0], itemVal[0], itemVal[0]];
 let ingredientCount = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 
 
+//oven variables
+let ovenState = "off"
+let ovenText = "Off"
+let ovenContents = [0, 0 ,0];
+let ovenOutput = 0;
+let ovenTimer = 0;
+
+//bowl variables
+let bowlState = "off"
+let bowlText = ""
+let bowlContents = [0, 0 ,0];
+let bowlOutput = 0;
+let bowlTimer = 0;
+let kitchenText = "";
+
 let plant = [];
 
 let imgcafe;
 let imgfarm;
 let imgkitchen;
 let imgoven;
+let imgmixingbowl;
 let imgtrash;
 let imgdrinkmachine;
 let imgdrinkbutton;
@@ -47,6 +63,7 @@ async function setup() {
     imgfarm = await loadImage("assets/Farm.png");
     imgkitchen = await loadImage("assets/KitchenBackround.png");
     imgoven = await loadImage("assets/Oven.png");
+    imgmixingbowl = await loadImage("assets/MixingBowl.png");
     imgtrash = await loadImage("assets/Trash.png");
     imgdrinkmachine = await loadImage("assets/DrinkMFrame.png");
     imgcupstack = await loadImage("assets/CupStack.png");
@@ -93,6 +110,7 @@ async function setup() {
     imgitem [32] = await loadImage("assets/Item32.png");
     imgitem [33] = await loadImage("assets/Item33.png");
     imgitem [34] = await loadImage("assets/Item34.png");
+    imgitem [35] = await loadImage("assets/Item35.png");
 
     //Plants
     plant[0] = new Plant(width * 0.7, height * 0.15)
@@ -206,6 +224,153 @@ function mousePressed()
 
     if(state == "kitchen")
     {
+        //ovencode
+        if(mouseX > 125 - 230/2 && mouseX < 230 + 105/2 && mouseY > 485 - 140/2 && mouseY < 485 + 140/2)
+        {
+            if(ovenState == "off")
+            {
+                if(slotVal[menuSlot - 1] !== itemVal[0])
+                {
+                    if(ovenContents[0] == 0)
+                    {
+                    ovenContents[0] = slotVal[menuSlot - 1];
+                    slotVal[menuSlot - 1] = itemVal[0];
+                    imgslot[menuSlot - 1] = imgitem[0];
+                    }
+                    else if(ovenContents[1] == 0)
+                    {
+                    ovenContents[1] = slotVal[menuSlot - 1];
+                    slotVal[menuSlot - 1] = itemVal[0];
+                    imgslot[menuSlot - 1] = imgitem[0];
+                    }
+                    else if(ovenContents[2] == 0)
+                    {
+                    ovenContents[2] = slotVal[menuSlot - 1];
+                    slotVal[menuSlot - 1] = itemVal[0];
+                    imgslot[menuSlot - 1] = imgitem[0];
+                    }
+                }
+                if(ovenContents[2] !== 0)
+                {
+                    ovenState = "cooking";
+                    ovenText = "Cooking...";
+                    ovenTimer = millis();
+                    
+                    if(ovenContents.includes(itemVal[8]) && ovenContents.includes(itemVal[14]) && ovenContents.includes(itemVal[11]))
+                    {ovenOutput = 20;}//Pizza
+                    else if(ovenContents.includes(itemVal[12]) && ovenContents.includes(itemVal[14]) && ovenContents.includes(itemVal[10]))
+                    {ovenOutput = 21;}//Omalate
+                    else if(ovenContents.includes(itemVal[7]) && ovenContents.includes(itemVal[12]) && ovenContents.includes(itemVal[14]))
+                    {ovenOutput = 22;}//Quiche
+                    else if(ovenContents.includes(itemVal[8]) && ovenContents.includes(itemVal[10]) && ovenContents.includes(itemVal[11]))
+                    {ovenOutput = 23;}//Spaghetti
+                    else if(ovenContents.includes(itemVal[2]) && ovenContents.includes(itemVal[7]) && ovenContents.includes(itemVal[9]))
+                    {ovenOutput = 25;}//Coffee Cake
+                    else if(ovenContents.includes(itemVal[12]) && ovenContents.includes(itemVal[14]) && ovenContents.includes(itemVal[17]))
+                    {ovenOutput = 26;}//Mushroom Omalate
+                    else if(ovenContents.includes(itemVal[8]) && ovenContents.includes(itemVal[10]) && ovenContents.includes(itemVal[17]))
+                    {ovenOutput = 27;}//Mushroom Pasta
+                    else if(ovenContents.includes(itemVal[7]) && ovenContents.includes(itemVal[15]) && ovenContents.includes(itemVal[9]))
+                    {ovenOutput = 28;}//Strawberry Cake
+                    else if(ovenContents.includes(itemVal[7]) && ovenContents.includes(itemVal[16]) && ovenContents.includes(itemVal[9]))
+                    {ovenOutput = 29;}//Blueberry Pie
+                    else if(ovenContents.includes(itemVal[7]) && ovenContents.includes(itemVal[15]) && ovenContents.includes(itemVal[16]))
+                    {ovenOutput = 30;}//Berry Tart
+                    else if(ovenContents.includes(itemVal[7]) && ovenContents.includes(itemVal[18]) && ovenContents.includes(itemVal[9]))
+                    {ovenOutput = 31;}//Lemon Cake
+                    else if(ovenContents.includes(itemVal[8]) && ovenContents.includes(itemVal[10]) && ovenContents.includes(itemVal[18]))
+                    {ovenOutput = 32;}//Lemon Pasta
+                    else if(ovenContents.includes(itemVal[7]) && ovenContents.includes(itemVal[19]) && ovenContents.includes(itemVal[9]))
+                    {ovenOutput = 34;}//Banana Bread
+                    else
+                    {ovenOutput = 35;}//Failed
+
+                    ovenContents[0] = 0;
+                    ovenContents[1] = 0;
+                    ovenContents[2] = 0;
+
+                }
+            }
+            if(ovenState == "done")
+            {
+                if(menuSlot > 0 && slotVal[menuSlot - 1] == itemVal[0])
+                {
+                    slotVal[menuSlot - 1] = itemVal[ovenOutput];
+                    imgslot[menuSlot - 1] = imgitem[ovenOutput];
+                    ovenOutput = 0;
+
+                    ovenState = "off";
+                    ovenText = "Off";
+
+
+
+                }
+            }
+
+        }
+        
+        //mixing bowl
+        if(mouseX > 375 - 75/2 && mouseX < 375 + 75/2 && mouseY > 314 - 75/2 && mouseY < 314 + 75/2)
+        {
+            if(bowlState == "off")
+            {
+                if(slotVal[menuSlot - 1] !== itemVal[0])
+                {
+                    if(bowlContents[0] == 0)
+                    {
+                    bowlContents[0] = slotVal[menuSlot - 1];
+                    slotVal[menuSlot - 1] = itemVal[0];
+                    imgslot[menuSlot - 1] = imgitem[0];
+                    }
+                    else if(bowlContents[1] == 0)
+                    {
+                    bowlContents[1] = slotVal[menuSlot - 1];
+                    slotVal[menuSlot - 1] = itemVal[0];
+                    imgslot[menuSlot - 1] = imgitem[0];
+                    }
+                    else if(bowlContents[2] == 0)
+                    {
+                    bowlContents[2] = slotVal[menuSlot - 1];
+                    slotVal[menuSlot - 1] = itemVal[0];
+                    imgslot[menuSlot - 1] = imgitem[0];
+                    }
+                }
+                if(bowlContents[2] !== 0)
+                {
+                    bowlState = "mixing";
+                    bowlText = "Mixing...";
+                    bowlTimer = millis();
+                    
+                    if(bowlContents.includes(itemVal[8]) && bowlContents.includes(itemVal[13]) && bowlContents.includes(itemVal[12]))
+                    {bowlOutput = 7;}//Batter
+                    else if(bowlContents.includes(itemVal[13]) && bowlContents.includes(itemVal[9]) && bowlContents.includes(itemVal[10]))
+                    {bowlOutput = 24;}//Sea Salt Ice Cream
+                    else if(bowlContents.includes(itemVal[7]) && bowlContents.includes(itemVal[19]) && bowlContents.includes(itemVal[9]))
+                    {bowlOutput = 33;}//Banana Pudding
+                    else
+                    {bowlOutput = 35;}//Failed
+
+                    bowlContents[0] = 0;
+                    bowlContents[1] = 0;
+                    bowlContents[2] = 0;
+
+                }
+            }
+            if(bowlState == "done")
+            {
+                if(menuSlot > 0 && slotVal[menuSlot - 1] == itemVal[0])
+                {
+                    slotVal[menuSlot - 1] = itemVal[bowlOutput];
+                    imgslot[menuSlot - 1] = imgitem[bowlOutput];
+                    bowlOutput = 0;
+
+                    bowlState = "off";
+                    bowlText = "";
+                }
+            }
+
+        }
+
         //return button
         if(mouseX > 730 - 125/2 && mouseX < 730 + 125/2 && mouseY > 565 - 60/2 && mouseY < 565 + 60/2)
         {
@@ -553,16 +718,52 @@ function kitchen()
 {
     background(0);
     image(imgkitchen, width/2, height/2);
-    image(imgoven, 125, 450);
 
     //Draw menu
     createMenu(60);
+
+    text(kitchenText, width/2, 140)
+    if(kitchenText !== "")
+    {kitchenText = ""}
+
+    TimerFun();
+    
+    //Draw Oven
+    image(imgoven, 125, 450);
+    textSize(18);
+    fill(0,255,0);
+    strokeWeight(0);
+    text(ovenText, 125, 353 )
+    if(mouseX > 125 - 230/2 && mouseX < 230 + 105/2 && mouseY > 485 - 140/2 && mouseY < 485 + 140/2)
+    {
+    stroke(65, 250, 219);
+    strokeWeight(2);
+    noFill();
+    rect(125, 485, 230, 140);
+    kitchenText = "Oven: Click to put an item in the Oven. When 3 are put in click once to cook, and then once more when it is done to take out."
+    }
+
+    //Mixing Bowl
+    image(imgmixingbowl, 375, 314)
+    textSize(18);
+    fill(0);
+    strokeWeight(0);
+    text(bowlText, 375, 270)
+    if(mouseX > 375 - 75/2 && mouseX < 375 + 75/2 && mouseY > 314 - 75/2 && mouseY < 314 + 75/2)
+    {
+    stroke(65, 250, 219);
+    strokeWeight(2);
+    noFill();
+    rect(375, 314, 80, 80);
+    kitchenText = "Mixing Bowl: Click to put an item in the bowl. When 3 are put in click once to mix, and then once more when it is done to take out."
+    }
 
     //Exit button
     stroke(128, 120, 96);
     strokeWeight(1);
     fill(255);
     rect(730, 565, 125, 60);
+    
 
     textSize(22);
     fill(0);
@@ -574,6 +775,7 @@ function kitchen()
     strokeWeight(2);
     noFill();
     rect(730, 565, 130, 65);
+    kitchenText = "Click to return to Cafe."
     }
 
     //Trash
@@ -584,6 +786,7 @@ function kitchen()
     strokeWeight(2);
     noFill();
     rect(350, 500, 150, 200);
+    kitchenText = "Trash Can: Click to delete selected item, it can not be recovered."
     }
 
     //Cabinet
@@ -597,6 +800,7 @@ function kitchen()
     strokeWeight(2);
     noFill();
     rect(550, 490, 160, 210);
+    kitchenText = "Cabinet: Click to open Cabinet, the Cabinet shows your stock of items and allows you to add them to your inventory."
     }
     
     //Cup Stack
@@ -607,6 +811,7 @@ function kitchen()
     strokeWeight(2);
     noFill();
     rect(600, 250, 60, 205);
+    kitchenText = "Cup Stack: Click to pick up Empty Cup."
     }
 
     //Drink Machine 
@@ -618,6 +823,7 @@ function kitchen()
     strokeWeight(2);
     noFill();
     rect(700, 215, 115, 115);
+    kitchenText = "Drink Machine Setting: Click to switch the drink in the machine."
     }
     if(mouseX > 700 - 105/2 && mouseX < 700 + 105/2 && mouseY > 311 - 55/2 && mouseY < 311 + 55/2)
     {
@@ -625,10 +831,29 @@ function kitchen()
     strokeWeight(2);
     noFill();
     rect(700, 311, 105, 55);
+    kitchenText = "Drink Machine Dispenser: Click with Empty Cup selected to fill it with the drink the machine is set to."
     }
 
+}
 
-
+function TimerFun()
+{
+    if(ovenState == "cooking")
+    {
+        if(millis() >= ovenTimer + 1500)
+        {
+            ovenState = "done";
+            ovenText = "Done!!!";
+        }
+    }
+    if(bowlState == "mixing")
+    {
+        if(millis() >= bowlTimer + 500)
+        {
+            bowlState = "done";
+            bowlText = "Done!!!";
+        }
+    }
 }
 
 function cabinet()
@@ -637,6 +862,8 @@ function cabinet()
 
     //Draw menu
     createMenu(60);
+
+
 
     stroke(128, 120, 96);
     strokeWeight(1);
