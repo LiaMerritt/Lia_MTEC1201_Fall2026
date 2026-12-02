@@ -19,7 +19,7 @@ let whatDType = 0;
 
 let menuSlot = 0;
 let slotVal = [itemVal[0], itemVal[0], itemVal[0], itemVal[0], itemVal[0], itemVal[0], itemVal[0], itemVal[0]];
-let ingredientCount = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 
+let ingredientCount = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3] 
 
 //oven variables
 let ovenState = "off"
@@ -50,6 +50,10 @@ let imgcupstack;
 let imgitem = [];
 let imgslot = [0, 0, 0, 0, 0, 0, 0, 0];
 let imgdrinkMSet = [];
+let imgbook = [];
+let imgbookicon;
+
+let bookpg = 0;
 
 
 
@@ -73,6 +77,7 @@ async function setup() {
     imgdrinkMSet [2] = await loadImage("assets/DrinkM2Chocolate.png");
     imgdrinkMSet [3] = await loadImage("assets/DrinkM3Lemonade.png");
     imgdrinkMSet [4] = await loadImage("assets/DrinkM4VegJuice.png");
+    imgbookicon = await loadImage("assets/BookIcon.png");
 
     //item img
     imgitem [0] = await loadImage("assets/Item0.png");
@@ -112,6 +117,19 @@ async function setup() {
     imgitem [34] = await loadImage("assets/Item34.png");
     imgitem [35] = await loadImage("assets/Item35.png");
 
+    //book img
+    imgbook [0] = await loadImage("assets/BookFront.png");
+    imgbook [1] = await loadImage("assets/Book1.png");
+    imgbook [2] = await loadImage("assets/Book2.png");
+    imgbook [3] = await loadImage("assets/Book3.png");
+    imgbook [4] = await loadImage("assets/Book4.png");
+    imgbook [5] = await loadImage("assets/Book5.png");
+    imgbook [6] = await loadImage("assets/Book6.png");
+    imgbook [7] = await loadImage("assets/Book7.png");
+    imgbook [8] = await loadImage("assets/Book8.png");
+    imgbook [9] = await loadImage("assets/BookBack.png");
+
+
     //Plants
     plant[0] = new Plant(width * 0.7, height * 0.15)
     plant[1] = new Plant(width * 0.7, height * 0.40)
@@ -141,6 +159,10 @@ function draw()
     {
         cabinet();
     }
+    else if (state == "book")
+    {
+        book();
+    }
     else if (state == "world")
     {
         world();
@@ -153,13 +175,20 @@ function draw()
 
 function title()
 {
-    background(67);
+    background(200);
     strokeWeight(1);
     stroke(200)
-    fill(77, 66, 63);
+    fill(0);
     textSize(16)
     text("Click the mouse or press any button to start.", width/2, height * 0.75);
     //image(imgtitle, width/2, height * 0.40, imgtitle.width * 1.85, imgtitle.height * 1.85)
+    text("This is a demo of my project. Currenlty most assests are only placeholders.", width/2, height * 0.52);
+    text("Use the mouse to navigate the game and use the number keys, arrow keys, or WASD to change inventopry slot.", width/2, height * 0.56);
+    text("For the purposes of the demo 3 of every item has been added to the cabinet.", width/2, height * 0.60);
+    text("Please navigate to the kitchen to explore the cooking and inventory mechanics.", width/2, height * 0.64);
+
+    
+    
 
     //temptitle
     textSize(72);
@@ -371,6 +400,12 @@ function mousePressed()
 
         }
 
+        //cookbook
+        if(mouseX > 475 - 75/2 && mouseX < 475 + 75/2 && mouseY > 314 - 75/2 && mouseY < 314 + 75/2)
+        {
+            state = "book";
+        }
+
         //return button
         if(mouseX > 730 - 125/2 && mouseX < 730 + 125/2 && mouseY > 565 - 60/2 && mouseY < 565 + 60/2)
         {
@@ -513,6 +548,22 @@ function mousePressed()
     if(mouseX > width * 0.80 - 200/2 && mouseX < width * 0.80 + 200/2 && mouseY > height * 0.25 - 200 /2 && mouseY < height * 0.25 + 200/2)
     {
        state = "farm"
+    }
+    }
+
+    if(state == "book")
+    {
+    if(mouseX > width/2 - 125/2 && mouseX < width/2 + 125/2 && mouseY > height * 0.94 - 60/2 && mouseY < height * 0.94 + 60/2)
+    {
+        state = "kitchen" 
+    }
+    if(mouseX > width * 0.1 - 125/2 && mouseX < width * 0.1 + 125/2 && mouseY > height * 0.94 - 60/2 && mouseY < height * 0.94 + 60/2)
+    {
+        bookpg --
+    }
+    if(mouseX > width * 0.9 - 125/2 && mouseX < width * 0.9 + 125/2 && mouseY > height * 0.94 - 60/2 && mouseY < height * 0.94 + 60/2)
+    {
+        bookpg ++
     }
     }
 
@@ -758,6 +809,17 @@ function kitchen()
     kitchenText = "Mixing Bowl: Click to put an item in the bowl. When 3 are put in click once to mix, and then once more when it is done to take out."
     }
 
+    //Cook book
+    image(imgbookicon, 475, 315)
+    if(mouseX > 475 - 75/2 && mouseX < 475 + 75/2 && mouseY > 314 - 75/2 && mouseY < 314 + 75/2)
+    {
+    stroke(65, 250, 219);
+    strokeWeight(2);
+    noFill();
+    rect(475, 314, 80, 80);
+    kitchenText = "Cook Book: Click to open the Cook Book, the Cook Book shows how to cook different recipes."
+    }
+
     //Exit button
     stroke(128, 120, 96);
     strokeWeight(1);
@@ -923,6 +985,58 @@ function cabinet()
     }
     }
     
+}
+
+function book()
+{
+    background(140,115,50);
+
+    if(bookpg > 9)
+    {
+       bookpg = 9
+    }
+    else
+    if(bookpg < 0)
+    {
+       bookpg = 0
+    }
+    image(imgbook[bookpg], width/2, height/2);
+
+    stroke(128, 120, 96);
+    strokeWeight(1);
+    fill(255);
+    rect(width/2, height * 0.94, 125, 60);
+    rect(width * 0.1, height * 0.94, 125, 60);
+    rect(width * 0.9, height * 0.94, 125, 60);
+
+    textSize(22);
+    fill(0);
+    text("Return", width/2, height * 0.95);
+    text("←", width * 0.1, height * 0.95);
+    text("→", width * 0.9, height * 0.95);
+    
+    if(mouseX > width/2 - 125/2 && mouseX < width/2 + 125/2 && mouseY > height * 0.94 - 60/2 && mouseY < height * 0.94 + 60/2)
+    {
+    stroke(65, 250, 219);
+    strokeWeight(2);
+    noFill();
+    rect(width/2, height * 0.94, 130, 65);
+    }
+    if(mouseX > width * 0.1 - 125/2 && mouseX < width * 0.1 + 125/2 && mouseY > height * 0.94 - 60/2 && mouseY < height * 0.94 + 60/2)
+    {
+    stroke(65, 250, 219);
+    strokeWeight(2);
+    noFill();
+    rect(width * 0.1, height * 0.94, 130, 65);
+    }
+    if(mouseX > width * 0.9 - 125/2 && mouseX < width * 0.9 + 125/2 && mouseY > height * 0.94 - 60/2 && mouseY < height * 0.94 + 60/2)
+    {
+    stroke(65, 250, 219);
+    strokeWeight(2);
+    noFill();
+    rect(width * 0.9, height * 0.94, 130, 65);
+    }
+
 }
 
 function tableSelect(x)
