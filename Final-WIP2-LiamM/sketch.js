@@ -217,7 +217,7 @@ function title()
     text("Click the mouse or press any button to start.", width/2, height * 0.75);
     //image(imgtitle, width/2, height * 0.40, imgtitle.width * 1.85, imgtitle.height * 1.85)
     text("This is a update demo of my project. Currenlty most assests are still only placeholders.", width/2, height * 0.52);
-    text("Use the mouse to navigate the game and use the number keys, arrow keys, or WASD to change inventopry slot.", width/2, height * 0.56);
+    text("Use the mouse to navigate the game and use the number keys, arrow keys, or WASD to change inventory slot.", width/2, height * 0.56);
     text("Now if you click the clock in the cafe to open it to customers.", width/2, height * 0.60);
     text("Hover over the customers to see their orders, click the tables with a meal to give them their order.", width/2, height * 0.64);
 
