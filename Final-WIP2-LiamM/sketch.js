@@ -8,12 +8,12 @@ At the moment no gameplay elements have been created, only the basic concect and
 No instructions as of now.
 */
 
-let state = "game";
+let state = "title";
 let diameter = 15;
 let money = 0;
 let price = [];
 let itemVal = ["Empty", "Empty Cup", "Coffee", "Matcha Latte", "Hot Chocolate","Lemonade","Vegetable Juice","Batter","Flour", "Sugar", "Salt", "Tomato", "Egg", 
-"Milk", "Cheese", "Strawberry", "Blueberry", "Mushroom", "Lemon", "Banana", "Pizza", "Omalate", "Quiche", "Spaghetti", "Sea Salt Ice Cream", "Coffee Cake", "Mushroom Omalate",
+"Milk", "Cheese", "Strawberry", "Blueberry", "Mushroom", "Lemon", "Banana", "Pizza", "Omelete", "Quiche", "Spaghetti", "Sea Salt Ice Cream", "Coffee Cake", "Mushroom Omelete",
 "Mushroom Pasta", "Strawberry Cake", "Blueberry Pie", "Berry Tart", "Lemon Cake", "Lemon Pasta", "Banana Pudding", "Banana Bread", "Failed Dish"];
 let whatItem = 0;
 let drinkType = ["Coffee", "Matcha", "Hot Chocolate", "Lemonade", "Vegetable Juice"];
@@ -216,10 +216,10 @@ function title()
     textSize(16)
     text("Click the mouse or press any button to start.", width/2, height * 0.75);
     //image(imgtitle, width/2, height * 0.40, imgtitle.width * 1.85, imgtitle.height * 1.85)
-    text("This is a demo of my project. Currenlty most assests are only placeholders.", width/2, height * 0.52);
+    text("This is a update demo of my project. Currenlty most assests are still only placeholders.", width/2, height * 0.52);
     text("Use the mouse to navigate the game and use the number keys, arrow keys, or WASD to change inventopry slot.", width/2, height * 0.56);
-    text("For the purposes of the demo 3 of every item has been added to the cabinet.", width/2, height * 0.60);
-    text("Please navigate to the kitchen to explore the cooking and inventory mechanics.", width/2, height * 0.64);
+    text("Now if you click the clock in the cafe to open it to customers.", width/2, height * 0.60);
+    text("Hover over the customers to see their orders, click the tables with a meal to give them their order.", width/2, height * 0.64);
 
     
     
