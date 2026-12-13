@@ -8,7 +8,7 @@ At the moment no gameplay elements have been created, only the basic concect and
 No instructions as of now.
 */
 
-let state = "world";
+let state = "shop";
 let diameter = 15;
 let money = 0;
 let price = [];
@@ -39,6 +39,13 @@ let bowlTimer = 0;
 let kitchenText = "";
 
 let plant = [];
+let cow;
+
+//shop
+let shoptext = "This is a test text. (same as last time)"
+let shopType = "choose";
+let shopstates = ["Ingredients", "Keys", "Leave Shop", "choose"]
+let shopItemI = [];
 
 //customer variables
 let sweet = [itemVal[3], itemVal[4], itemVal[5], itemVal[24], itemVal[25],  itemVal[28],  itemVal[29], itemVal[30], itemVal[31], itemVal[33],  itemVal[34]];
@@ -70,6 +77,11 @@ let imgshopw;
 let imgshop;
 let imgshopkeep;
 let imgfarm;
+let imgbarn;
+let imgcow;
+let imgchicken;
+let imgmilkjug;
+let imgcheesemaker;
 let imgforest;
 let imgforestbackground;
 let imgisland;
@@ -105,6 +117,11 @@ async function setup() {
     imgshop = await loadImage("assets/Shop.png");
     imgshopkeep = await loadImage("assets/Shopkeep.png");
     imgfarm = await loadImage("assets/Farm.png");
+    imgbarn = await loadImage("assets/Barn.png");
+    imgcow = await loadImage("assets/Cow.png");
+    imgchicken = await loadImage("assets/Chicken.png");
+    imgmilkjug = await loadImage("assets/MilkJug.png");
+    imgcheesemaker = await loadImage("assets/CheeseMaker.png");
     imgforest = await loadImage("assets/Forest.png");
     imgforestbackground = await loadImage("assets/ForestBackground.png");
     imgisland = await loadImage("assets/Island.png");
@@ -157,8 +174,6 @@ async function setup() {
     imgitem [31] = await loadImage("assets/Item31.png");
     imgitem [32] = await loadImage("assets/Item32.png");
     imgitem [33] = await loadImage("assets/Item33.png");
-    imgitem [34] = await loadImage("assets/Item34.png");
-    imgitem [35] = await loadImage("assets/Item35.png");
 
     //book img
     imgbook [0] = await loadImage("assets/BookFront.png");
@@ -218,6 +233,10 @@ function draw()
     else if (state == "farm")
     {
         farm();
+    }
+    else if (state == "barn")
+    {
+        barn();
     }
     else if (state == "forest")
     {
@@ -640,6 +659,22 @@ function mousePressed()
     if(mouseX > width * 0.66 - 200/2 && mouseX < width * 0.66 + 200/2 && mouseY > height * 0.25 - 200 /2 && mouseY < height * 0.25 + 200/2)
     {
        state = "shop"
+       shopType = "choose"
+    }
+
+    if(mouseX > width * 0.20 - 200/2 && mouseX < width * 0.20 + 200/2 && mouseY > height * 0.70 - 200 /2 && mouseY < height * 0.70 + 200/2)
+    {
+       state = "island"
+    }
+
+    if(mouseX > width * 0.50 - 200/2 && mouseX < width * 0.50 + 200/2 && mouseY > height * 0.70 - 200 /2 && mouseY < height * 0.70 + 200/2)
+    {
+       state = "forest"
+    }
+
+    if(mouseX > width * 0.80 - 200/2 && mouseX < width * 0.80 + 200/2 && mouseY > height * 0.70 - 200 /2 && mouseY < height * 0.70 + 200/2)
+    {
+       state = "farm"
     }
     }
 
@@ -668,6 +703,58 @@ function mousePressed()
         if(mouseX > 730 - 125/2 && mouseX < 730 + 125/2 && mouseY > 65 - 60/2 && mouseY < 65 + 60/2)
         {
             state = "world";
+        }
+        if(mouseX > 250 - 450/2 && mouseX < 250 + 450/2 && mouseY > 250 - 450/2 && mouseY < 250 + 450/2)
+        {
+            state = "barn";
+            cow = new Cow;
+        }
+    }
+
+    if(state == "barn")
+    {
+        if(mouseX > 730 - 125/2 && mouseX < 730 + 125/2 && mouseY > 445 - 60/2 && mouseY < 445 + 60/2)
+        {
+            state = "farm";
+        }
+
+        cow.click()
+
+        //milk grabber
+        if(mouseX > 50 - 80/2 && mouseX < 50 + 80/2 && mouseY > 210 - 80/2 && mouseY < 210 + 80/2)
+        {
+            if(ingredientCount[5] !== 0 && menuSlot !== 0  && slotVal[menuSlot - 1] == itemVal[0])
+            {
+            slotVal[menuSlot - 1] = itemVal[13];
+            imgslot[menuSlot - 1] = imgitem[13];
+            ingredientCount[5] --;
+            }
+            else if(slotVal[menuSlot - 1] == itemVal[13])
+            {
+            ingredientCount[5] ++;
+            slotVal[menuSlot - 1] = itemVal[0];
+            imgslot[menuSlot - 1] = imgitem[0];
+            }
+
+        }
+
+        //cheese
+        if(mouseX > 50 - 80/2 && mouseX < 50 + 80/2 && mouseY > 310 - 80/2 && mouseY < 310 + 80/2)
+        {
+            if(menuSlot !== 0  && slotVal[menuSlot - 1] == itemVal[13])
+            {
+                slotVal[menuSlot - 1] = itemVal[0];
+                imgslot[menuSlot - 1] = imgitem[0];
+                ingredientCount[6] ++;
+            }
+
+            
+        }
+
+        //eggs
+        if(mouseX > 50 - 80/2 && mouseX < 50 + 80/2 && mouseY > 410 - 80/2 && mouseY < 410 + 80/2)
+        {
+            ingredientCount[4] ++;
         }
     }
     
@@ -844,8 +931,8 @@ function world()
     rect(width * 0.66, height * 0.25, 200, 200);
     }
 
-    //farm
-    image(imgfarm, width * 0.20, height * 0.70);
+    //island
+    image(imgisland, width * 0.20, height * 0.70);
     if(mouseX > width * 0.20 - 200/2 && mouseX < width * 0.20 + 200/2 && mouseY > height * 0.70 - 200 /2 && mouseY < height * 0.70 + 200/2)
     {
     stroke(65, 250, 219);
@@ -864,8 +951,8 @@ function world()
     rect(width * 0.50, height * 0.70, 200, 200);
     }
 
-    //island
-    image(imgisland, width * 0.80, height * 0.70);
+    //farm
+    image(imgfarm, width * 0.80, height * 0.70);
     if(mouseX > width * 0.80 - 200/2 && mouseX < width * 0.80 + 200/2 && mouseY > height * 0.70 - 200 /2 && mouseY < height * 0.70 + 200/2)
     {
     stroke(65, 250, 219);
@@ -877,7 +964,91 @@ function world()
 
 function shop()
 {
+    background(255)
+    image(imgshop, width/2, height/2);
+    image(imgshopkeep, width/2, height/2);
+    
+    stroke(128, 120, 96);
+    strokeWeight(3);
+    fill(255);
+    rectMode(CENTER);
+    rect(width *0.1, height * 0.08, 150, 75);
+    //image(imgcoin, width *0.035, height * 0.08, imgcoin.width * 0.5, imgcoin.height * 0.5);
+    shoptextsettings()
+    textSize(19)
+    text("Money: " + money, width * 0.1, height * 0.09);
+    if(shopType == "choose")
+    {
+        stroke(128, 120, 96);
+        strokeWeight(3);
+        fill(255);
+        rectMode(CENTER);
+        rect(665, height * 0.88, 270, height * 0.25);
+        //shoptextsettings();
+        //text(shoptext, width * 0.832 , height * 0.88, 230, 140);
+        //shoptext = "Congratulations, you bought everything I had for sell! Thank you for supporting my shop!"
+        statetext = 0;
+        for(let i = height * 0.66; i <= height; i += 82)
+        {
+    
+            if(mouseX > 655 - 270/2 && mouseX < 655 + 270/2 && mouseY > i - 60/2 && mouseY < i + 60/2)
+            {
+                if(mouseIsPressed)
+                {
+                    
+                    shopType = shopstates[statetext];
+                }
+                fill(220)
+            }
+            else
+            {
+                fill(255)
+            }
+            stroke(128, 120, 96);
+            strokeWeight(3);
+            rect(665, i, 270, 82);
+            shoptextsettings()
+            text(shopstates[statetext],665, i)
+             statetext ++;
+        
+        }
+    }
+    else if(shopType == "Ingredients" || shopType == "Keys")
+    {
+    
+        stroke(128, 120, 96);
+        strokeWeight(3);
+        fill(255);
+        rectMode(CENTER);
+        rect(265, height * 0.88, 530, height * 0.25);
+        rect(665 , height * 0.88, 270, height * 0.25);
+        shoptextsettings();
+        text(shoptext, width * 0.832 , height * 0.88, 230, 140);
 
+        if(shopType == "Ingredients")
+        {
+          shoptext = "Looking for ingredients, huh? We only carry the basics, but it's importent to have a good supply of them. Most recipes need them after all."
+            
+        }
+        if(shopType == "Keys")
+        {
+          shoptext = "I found these odd keys... maybe they'll unlock places where you can find some new ingredients."
+            
+        }
+
+        
+    }
+    else if(shopType == "Leave Shop")
+    {
+        state = "world"
+    }
+}
+
+function shoptextsettings()
+{
+    noStroke();
+    fill(90, 76, 64);
+    textSize (17);  
 }
 
 function farm()
@@ -892,14 +1063,26 @@ function farm()
     //shows menu
     createMenu(height - 60);
 
+
+    
     //temp sign for SS7 to show how many tomatoes player has
     stroke(128, 120, 96);
     strokeWeight(1);
     fill(255);
-    rect(width/2, 65, 125, 60);
+    rect(730, 150, 125, 60);
     textSize(20);
     fill(0);
-    text("Tomatoes " + ingredientCount [3], width/2, 70);
+    text("Tomatoes " + ingredientCount [3], 730, 155);
+    
+
+    image(imgbarn, 250, 250);
+    if(mouseX > 250 - 450/2 && mouseX < 250 + 450/2 && mouseY > 250 - 450/2 && mouseY < 250 + 450/2)
+    {
+    stroke(65, 250, 219);
+    strokeWeight(2);
+    noFill();
+    rect(250, 250, 450, 450);
+    }
 
     //Exit button
     stroke(128, 120, 96);
@@ -919,14 +1102,133 @@ function farm()
     }
 }
 
+function barn()
+{
+    background(255)
+
+    //draw floor bottom layer
+    for ( let y = 20; y < height + 100; y += 40)
+    {
+        for ( let x = 0; x < width + 100; x += 120)
+            {
+                for(let d = 100; d > 0; d -= 15)
+                {
+                    fill(201, 189, 153);
+                    stroke(194, 173, 140);
+                    strokeWeight(2)
+                    ellipse(x, y, d * 2.5, d);
+                }
+            }
+    }
+
+    
+    for(let i = 0; i <= height; i += 80)
+    {
+        stroke(128, 120, 96);
+        strokeWeight(3);
+        line(0, i, width, i);
+        line(0, i - 40, width, i - 40);
+
+        for(let j = 0; j <= width; j += 200)
+        {
+            line(j, i, j, i -40);
+            line(j - 100, i + 40, j - 100, i);
+        }
+    }
+    
+    //draw wall
+    stroke(128, 120, 96);
+    strokeWeight(1);
+    fill(255, 100, 100)
+    rect(width/2, 80, 800, 160);
+
+    //draw windows
+    for( i= 100; i < width ; i += 200)
+    {
+        //window background
+        strokeWeight(0);
+        fill(182, 252, 248);
+        rect(i, 80, 75 ,75);
+
+        //window frame
+        strokeWeight(3);
+        line(i + 75/2, 80, i - 75/2, 80);
+        line(i, 80 + 75/2, i, 80 - 75/2);
+        noFill();
+        rect(i, 80, 75 ,75);
+    }
+
+    //shows menu
+    createMenu(height - 60);
+
+    image(imgmilkjug, 50, 210);
+    if(mouseX > 50 - 80/2 && mouseX < 50 + 80/2 && mouseY > 210 - 80/2 && mouseY < 210 + 80/2)
+    {
+    stroke(65, 250, 219);
+    strokeWeight(2);
+    noFill();
+    rect(50, 210, 80, 80);
+    }
+
+    image(imgcheesemaker, 50, 310);
+    if(mouseX > 50 - 80/2 && mouseX < 50 + 80/2 && mouseY > 310 - 80/2 && mouseY < 310 + 80/2)
+    {
+    stroke(65, 250, 219);
+    strokeWeight(2);
+    noFill();
+    rect(50, 310, 80, 80);
+    }
+
+    image(imgchicken, 50, 410);
+    if(mouseX > 50 - 80/2 && mouseX < 50 + 80/2 && mouseY > 410 - 80/2 && mouseY < 410 + 80/2)
+    {
+    stroke(65, 250, 219);
+    strokeWeight(2);
+    noFill();
+    rect(50, 410, 80, 80);
+    }
+
+    //Exit button
+    stroke(128, 120, 96);
+    strokeWeight(1);
+    fill(255);
+    rect(730, 445, 125, 60);
+    textSize(22);
+    fill(0);
+    text("Return", 730, 450);
+
+    if(mouseX > 730 - 125/2 && mouseX < 730 + 125/2 && mouseY > 445 - 60/2 && mouseY < 445 + 60/2)
+    {
+    stroke(65, 250, 219);
+    strokeWeight(2);
+    noFill();
+    rect(730, 445, 130, 65);
+    }
+
+    stroke(128, 120, 96);
+    strokeWeight(1);
+    fill(255);
+    rect(730, 370, 125, 60);
+    rect(730, 290, 125, 60);
+    rect(730, 210, 125, 60);
+    textSize(20);
+    fill(0);
+    text("Cheese " + ingredientCount [6], 730, 375);
+    text("Milk " + ingredientCount [5], 730, 295);
+    text("Eggs " + ingredientCount [4], 730, 215);
+
+    cow.display();
+
+}
+
 function forest()
 {
-
+image(imgforestbackground, width/2, height/2);
 }
 
 function island()
 {
-
+background(0, 0, 255)
 }
 
 function kitchen()
@@ -1224,7 +1526,7 @@ function createMenu(y)
         if(menuNum == menuSlot)
         {
           stroke(65, 250, 219); 
-          fill(245); 
+          fill(235); 
         }
         else
         {
@@ -1254,6 +1556,14 @@ function createMenu(y)
         else
         {textSize(14)}
         text(slotVal[menuNum - 2], i, y + 50);
+
+        if(mouseIsPressed)
+        {
+            if(mouseX > i - 100/2 && mouseX < i + 100/2 && mouseY > y - 120/2 && mouseY < y + 120/2)
+            {
+                menuSlot = menuNum - 1;
+            }
+        }
     }
 }
 
@@ -1324,6 +1634,37 @@ function openTimer()
 
     }
 
+}
+
+class Cow
+{
+    constructor()
+    {
+        this.x = int(random(210, 560));
+        this.y = int(random(260, 400));
+    }
+
+    display()
+    {
+        image(imgcow, this.x, this.y);
+        if(mouseX > this.x - 150/2 && mouseX < this.x + 150/2 && mouseY > this.y - 150/2 && mouseY < this.y + 150/2)
+        {
+        stroke(65, 250, 219);
+        strokeWeight(2);
+        noFill();
+        rect(this.x, this.y, 150, 150);
+        }
+
+    }
+
+    click()
+    {
+        if(mouseX > this.x - 150/2 && mouseX < this.x + 150/2 && mouseY > this.y - 150/2 && mouseY < this.y + 150/2)
+        {
+            ingredientCount[5] += 1;
+        }
+
+    }
 }
 
 class Plant
