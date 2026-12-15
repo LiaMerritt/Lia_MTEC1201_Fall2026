@@ -36,7 +36,9 @@ let bowlText = ""
 let bowlContents = [0, 0 ,0];
 let bowlOutput = 0;
 let bowlTimer = 0;
+
 let kitchenText = "";
+let desText = "";
 
 let plant = [];
 let cow;
@@ -280,10 +282,10 @@ function title()
     textSize(16)
     text("Click the mouse or press any button to start.", width/2, height * 0.75);
     //image(imgtitle, width/2, height * 0.40, imgtitle.width * 1.85, imgtitle.height * 1.85)
-    text("This is a update demo of my project. Currenlty most assests are still only placeholders.", width/2, height * 0.52);
-    text("Use the mouse to navigate the game and use the number keys, arrow keys, or WASD to change inventory slot.", width/2, height * 0.56);
-    text("Now if you click the clock in the cafe to open it to customers.", width/2, height * 0.60);
-    text("Hover over the customers to see their orders, click the tables with a meal to give them their order.", width/2, height * 0.64);
+    //text("This is a update demo of my project. Currenlty most assests are still only placeholders.", width/2, height * 0.52);
+    text("Use the mouse to navigate the game and to change inventory slot (or use  number keys, arrow keys, or WASD) .", width/2, height * 0.80);
+    //text("Now if you click the clock in the cafe to open it to customers.", width/2, height * 0.60);
+    //text("Hover over the customers to see their orders, click the tables with a meal to give them their order.", width/2, height * 0.64);
 
     
     
@@ -914,6 +916,10 @@ function game()
 {
     background(220);
 
+    
+    if(desText !== "")
+    {desText = ""}
+
     //draw floor bottom layer
     for ( let y = 20; y < height + 100; y += 40)
     {
@@ -955,16 +961,19 @@ function game()
     if(mouseX > 125 - 80 && mouseX < 125 + 80 && mouseY > height * 0.535 - 80 && mouseY < height * 0.535 + 80)
     {
       tableSelect(125);
+      desText = "Table: When cafe is opened, click with item seclected to serve it to a customer."
     }
 
     if(mouseX > 400 - 80 && mouseX < 400 + 80 && mouseY > height * 0.535 - 80 && mouseY < height * 0.535 + 80)
     {
-      tableSelect(400);  
+      tableSelect(400);
+      desText = "Table: When cafe is opened, click with item seclected to serve it to a customer."  
     }
 
     if(mouseX > 675 - 80 && mouseX < 675 + 80 && mouseY > height * 0.535 - 80 && mouseY < height * 0.535 + 80)
     {
-      tableSelect(675);   
+      tableSelect(675);
+      desText = "Table: When cafe is opened, click with item seclected to serve it to a customer."   
     }
 
     //shows customers when store is opened
@@ -1013,7 +1022,8 @@ function game()
         stroke(65, 250, 219);
         strokeWeight(2);
         noFill();
-        rect(700, 90, 110, 150);    
+        rect(700, 90, 110, 150);
+        desText = "Click to exit cafe and go to Kitchen."    
     }
 
     //draw exit door
@@ -1023,7 +1033,7 @@ function game()
     rect(100, 90, 100, 140);
     fill(255, 223, 133);
     circle(60, 95, 12);
-    fill(60);
+    fill(255);
     textSize(16);
     text("Exit",100, 60);
     if(cafeState == "closed")
@@ -1034,6 +1044,7 @@ function game()
         strokeWeight(2);
         noFill();
         rect(100, 90, 110, 150);
+        desText = "Click to exit cafe and go to World Map."
     }
     }
 
@@ -1050,7 +1061,11 @@ function game()
     strokeWeight(2);
     noFill();
     rect(width /2, height * 0.08, 55, 55)
+    desText = "When cafe is closed, click to open for 120 seconds. If it's opened click to close early."
     }
+
+    textSet();
+    text(desText, width/2, 460);
 
     //draw menu
     createMenu(height - 60);
@@ -1059,6 +1074,9 @@ function game()
 
 function world()
 {
+    if(desText !== "")
+    {desText = ""}
+
     background(203, 255, 190);
     image(imgworld, width/2, height/2);
     
@@ -1070,6 +1088,7 @@ function world()
     strokeWeight(2);
     noFill();
     rect(width * 0.33, height * 0.25, 200, 200);
+    desText = "Cafe"
     }
 
     //shop
@@ -1080,33 +1099,44 @@ function world()
     strokeWeight(2);
     noFill();
     rect(width * 0.66, height * 0.25, 200, 200);
+    desText = "Shop"
     }
 
     //island
     image(imgisland, width * 0.20, height * 0.70);
-    if(key2 == true)
-    {
-    }
     if(mouseX > width * 0.20 - 200/2 && mouseX < width * 0.20 + 200/2 && mouseY > height * 0.70 - 200 /2 && mouseY < height * 0.70 + 200/2)
     {
     stroke(65, 250, 219);
     strokeWeight(2);
     noFill();
     rect(width * 0.20, height * 0.70, 200, 200);
+    if(key2 == true)
+    {
+        desText = "Island"
+    }
+    else
+    {
+       desText = "Locked" 
+    }
     }
     
 
     //forest
     image(imgforest, width * 0.50, height * 0.70);
-    if(key1 == true)
-    {
-    }
     if(mouseX > width * 0.50 - 200/2 && mouseX < width * 0.50 + 200/2 && mouseY > height * 0.70 - 200 /2 && mouseY < height * 0.70 + 200/2)
     {
     stroke(65, 250, 219);
     strokeWeight(2);
     noFill();
     rect(width * 0.50, height * 0.70, 200, 200);
+    if(key1 == true)
+    {
+        desText = "Forest"
+    }
+    else
+    {
+       desText = "Locked" 
+    }
     }
 
     //farm
@@ -1117,7 +1147,12 @@ function world()
     strokeWeight(2);
     noFill();
     rect(width * 0.80, height * 0.70, 200, 200);
+    desText = "Farm" 
     }
+
+    textSet();
+    textSize(20);
+    text(desText, width/2, 550);
 }
 
 function shop()
@@ -1131,7 +1166,6 @@ function shop()
     fill(255);
     rectMode(CENTER);
     rect(width *0.1, height * 0.08, 150, 75);
-    //image(imgcoin, width *0.035, height * 0.08, imgcoin.width * 0.5, imgcoin.height * 0.5);
     shoptextsettings()
     textSize(19)
     text("Money: " + money, width * 0.1, height * 0.09);
@@ -1313,7 +1347,10 @@ function shoptextsettings()
 
 function farm()
 {
+    
     background(203, 255, 190);
+    if(desText !== "")
+    {desText = ""}
 
     //this is used to run the code in the display section of the Plant class.
     plant[0].display();
@@ -1342,6 +1379,7 @@ function farm()
     strokeWeight(2);
     noFill();
     rect(250, 250, 450, 450);
+    desText = "Click to go to Barn."
     }
 
     //Exit button
@@ -1359,12 +1397,19 @@ function farm()
     strokeWeight(2);
     noFill();
     rect(730, 65, 130, 65);
+    desText = "Click to return to World Map."
     }
+
+    textSet();
+    text(desText, width/2, 460);
 }
 
 function barn()
 {
     background(255)
+
+    if(desText !== "")
+    {desText = ""}
 
     //draw floor bottom layer
     for ( let y = 20; y < height + 100; y += 40)
@@ -1428,6 +1473,7 @@ function barn()
     strokeWeight(2);
     noFill();
     rect(50, 210, 80, 80);
+    desText = "Click with an empty inventory slot to pick up Milk."
     }
 
     image(imgcheesemaker, 50, 310);
@@ -1437,6 +1483,7 @@ function barn()
     strokeWeight(2);
     noFill();
     rect(50, 310, 80, 80);
+    desText = "Click with Milk selected to add one Cheese to Stock."
     }
 
     image(imgchicken, 50, 410);
@@ -1446,6 +1493,7 @@ function barn()
     strokeWeight(2);
     noFill();
     rect(50, 410, 80, 80);
+    desText = "Click to add one Egg to Stock."
     }
 
     //Exit button
@@ -1463,6 +1511,7 @@ function barn()
     strokeWeight(2);
     noFill();
     rect(730, 445, 130, 65);
+    desText = "Click to Return to Farm."
     }
 
     stroke(128, 120, 96);
@@ -1479,10 +1528,15 @@ function barn()
 
     cow.display();
 
+    textSet();
+    text(desText, width/2, 460);
 }
 
 function forest()
 {
+    if(desText !== "")
+    {desText = ""}
+
     image(imgforestbackground, width/2, height/2);
 
     createMenu(height - 60);
@@ -1501,6 +1555,7 @@ function forest()
     strokeWeight(2);
     noFill();
     rect(730, 65, 130, 65);
+    desText = "Click to return to World Map."
     }
 
     stroke(128, 120, 96);
@@ -1524,6 +1579,8 @@ function forest()
     strokeWeight(2);
     noFill();
     rect(200, 300, 100, 100);
+    desText = "Click to add one Strawberry to Stock."
+
     }
 
     image(imgbush[0], 150, 420);
@@ -1533,6 +1590,7 @@ function forest()
     strokeWeight(2);
     noFill();
     rect(150, 420, 100, 100);
+    desText = "Click to add one Strawberry to Stock."
     }
 
     image(imgbush[0], 300, 370);
@@ -1542,9 +1600,10 @@ function forest()
     strokeWeight(2);
     noFill();
     rect(300, 370, 100, 100);
+    desText = "Click to add one Strawberry to Stock."
     }
 
-    //strawberry
+    //blueberry
     image(imgbush[1], 430, 280);
     if(mouseX > 430 - 100/2 && mouseX < 430 + 100/2 && mouseY > 280 - 100/2 && mouseY < 280 + 100/2)
     {
@@ -1552,6 +1611,7 @@ function forest()
     strokeWeight(2);
     noFill();
     rect(430, 280, 100, 100);
+    desText = "Click to add one Blueberry to Stock."
     }
 
     image(imgbush[1], 550, 400);
@@ -1561,6 +1621,7 @@ function forest()
     strokeWeight(2);
     noFill();
     rect(550, 400, 100, 100);
+    desText = "Click to add one Blueberry to Stock."
     }
 
     //log
@@ -1571,12 +1632,18 @@ function forest()
     strokeWeight(2);
     noFill();
     rect(600, 225, 100, 100);
+    desText = "Click to add one Mushroom to Stock."
     }
+
+    textSet();
+    text(desText, width/2, 460);
 
 }
 
 function island()
 {
+    if(desText !== "")
+    {desText = ""}
     image(imgislandbackground, width/2, height/2);
 
     createMenu(height - 60);
@@ -1595,6 +1662,7 @@ function island()
     strokeWeight(2);
     noFill();
     rect(730, 65, 130, 65);
+    desText = "Click to return to World Map."
     }
 
     stroke(128, 120, 96);
@@ -1614,6 +1682,7 @@ function island()
     strokeWeight(2);
     noFill();
     rect(150, 320, 200, 200);
+    desText = "Click to add one Lemon to Stock."
     }
 
     image(imgtree[0], 400, 175)
@@ -1623,7 +1692,12 @@ function island()
     strokeWeight(2);
     noFill();
     rect(400, 175, 200, 200);
+    desText = "Click to add one Banana to Stock."
     }
+
+
+    textSet();
+    text(desText, width/2, 460);
 }
 
 function kitchen()
@@ -1637,6 +1711,15 @@ function kitchen()
     text(kitchenText, width/2, 140)
     if(kitchenText !== "")
     {kitchenText = ""}
+
+    stroke(128, 120, 96);
+    strokeWeight(3);
+    fill(255);
+    rectMode(CENTER);
+    rect(width *0.15, height * 0.38, 150, 75);
+    shoptextsettings()
+    textSize(19)
+    text("Money: " + money, width * 0.15, height * 0.39);
 
     TimerFun();
     
@@ -1782,6 +1865,8 @@ function TimerFun()
 
 function cabinet()
 {
+    if(desText !== "")
+    {desText = ""}
     background(200);
 
     //Draw menu
@@ -1804,6 +1889,7 @@ function cabinet()
     strokeWeight(2);
     noFill();
     rect(width/2, height * 0.35, 130, 65);
+    desText = "Click to return to Kitchen."
     }
 
     let shownitem = 8
@@ -1824,6 +1910,7 @@ function cabinet()
     strokeWeight(2);
     noFill();
     rect(i, height * 0.50, 75, 75);
+    desText = desText = "Click with an empty inventory slot to pick up " + itemVal[shownitem] + "."
     }
     }
     
@@ -1844,9 +1931,12 @@ function cabinet()
     strokeWeight(2);
     noFill();
     rect(i, height * 0.75, 75, 75);
+    desText = desText = "Click with an empty inventory slot to pick up " + itemVal[shownitem - 1] + "."
     }
     }
-    
+
+    textSet();
+    text(desText, width/2, 550);
 }
 
 function book()
@@ -1907,6 +1997,14 @@ function tableSelect(x)
     strokeWeight(2);
     noFill();
     rect(x, height * 0.535, 170, 170);
+}
+
+function textSet()
+{
+        fill(0);
+        textSize(14);
+        strokeWeight(1);
+        stroke(128, 120, 96);
 }
 
 function createMenu(y)
@@ -2049,6 +2147,7 @@ class Cow
         strokeWeight(2);
         noFill();
         rect(this.x, this.y, 150, 150);
+        desText = "Click to add one Milk to Stock."
         }
 
     }
@@ -2097,6 +2196,7 @@ class Plant
     strokeWeight(2);
     noFill();
     rect(this.x, this.y, 120, 120);
+    desText = "Click until fully grown to add two Tomatoes to Stock."
     }
 
     noStroke();
@@ -2247,6 +2347,7 @@ class Customer
             text("I'd like to order something " + this.mealType + ".", positon, this.y - 90, 200, 110);
             }
 
+            desText = "Hovering over customer shows their order, click Table to serve."
         }
         }
 
