@@ -196,6 +196,8 @@ async function setup() {
     imgitem [31] = await loadImage("assets/Item31.png");
     imgitem [32] = await loadImage("assets/Item32.png");
     imgitem [33] = await loadImage("assets/Item33.png");
+    imgitem [34] = await loadImage("assets/Item34.png");
+    imgitem [35] = await loadImage("assets/Item35.png");
 
     //book img
     imgbook [0] = await loadImage("assets/BookFront.png");
@@ -2132,6 +2134,7 @@ function openTimer()
 
 class Cow
 {
+    //The cow is named Doorknob
     constructor()
     {
         this.x = int(random(210, 560));
