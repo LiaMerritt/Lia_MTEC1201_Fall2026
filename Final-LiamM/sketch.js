@@ -1282,7 +1282,7 @@ function shop()
                 {
                 if(shopItemNum == 1)
                 {
-                    shoptext = "For some reason this key is always covered in sand. It makes me think of an island I went on a trip too that had lemon and banana trees.";
+                    shoptext = "For some reason this key is always covered in sand. It makes me think of an island I went on a trip to that had lemon and banana trees.";
                 }
                 }
                 else
