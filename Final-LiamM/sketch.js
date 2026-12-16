@@ -2,10 +2,10 @@
 Liam M.
 "Cafe Clover"
 This project marks a new starting point after my Midterm, I want to tackle a new theme for the second half the semester, that being a resturant management sim game.
-At the moment no gameplay elements have been created, only the basic concect and primitive art for the "game" state.
+This version has all functionally and assets.
 
 **Instructions**
-No instructions as of now.
+Use mouse to navigate the game, hoveer over differnt objects and check the description text to see what they do.  
 */
 
 let state = "title";
@@ -269,6 +269,10 @@ function draw()
     else if (state == "island")
     {
         island();
+    }
+    else if (state == "reset")
+    {
+        reset();
     }
 
     openTimer();
@@ -765,6 +769,11 @@ function mousePressed()
     {
        state = "farm"
     }
+
+    if(mouseX > 70 - 125/2 && mouseX < 70 + 125/2 && mouseY > 565 - 60/2 && mouseY < 565 + 60/2)
+    {
+        state = "reset"
+    }
     }
 
     if(state == "book")
@@ -1120,6 +1129,7 @@ function world()
     {
        desText = "Locked" 
     }
+
     }
     
 
@@ -1150,6 +1160,26 @@ function world()
     noFill();
     rect(width * 0.80, height * 0.70, 200, 200);
     desText = "Farm" 
+    }
+
+         //Exit button
+    stroke(128, 120, 96);
+    strokeWeight(1);
+    fill(255);
+    rect(70, 565, 125, 60);
+    
+
+    textSize(22);
+    fill(255, 0, 0);
+    text("Reset", 70, 570);
+    
+    if(mouseX > 70 - 125/2 && mouseX < 70 + 125/2 && mouseY > 565 - 60/2 && mouseY < 565 + 60/2)
+    {
+    stroke(65, 250, 219);
+    strokeWeight(2);
+    noFill();
+    rect(70, 565, 130, 65);
+    desText = "Click to go to the game reset screen."
     }
 
     textSet();
@@ -1989,6 +2019,77 @@ function book()
     strokeWeight(2);
     noFill();
     rect(width * 0.9, height * 0.94, 130, 65);
+    }
+
+}
+
+function reset()
+{
+    background(60);
+
+    textSize(20);
+    stroke(0);
+    fill(255);
+    strokeWeight(1);
+    text("Click the reset button to reset all game data.", width/2, height * 0.2);
+    text("This data can not be recovered.", width/2, height * 0.25);
+    text("If you do no want to reset, click the return button.", width/2, height * 0.3)
+
+    //Exit button
+    stroke(128, 120, 96);
+    strokeWeight(1);
+    fill(255);
+    rect(730, 565, 125, 60);
+    
+
+    textSize(22);
+    fill(0);
+    text("Return", 730, 570);
+    
+    if(mouseX > 730 - 125/2 && mouseX < 730 + 125/2 && mouseY > 565 - 60/2 && mouseY < 565 + 60/2)
+    {
+    stroke(65, 250, 219);
+    strokeWeight(2);
+    noFill();
+    rect(730, 565, 130, 65);
+    if(mouseIsPressed)
+    {
+        state = "world"
+    }
+    }
+
+        //Exit button
+    stroke(128, 120, 96);
+    strokeWeight(1);
+    fill(255);
+    rect(width/2, height/2, 125, 60);
+    
+
+    textSize(22);
+    fill(255, 0, 0);
+    text("Reset",width/2, height/2 + 5);
+    
+    if(mouseX > width/2 - 125/2 && mouseX < 730 + 125/2 && mouseY > height/2 - 60/2 && mouseY < height/2 + 60/2)
+    {
+    stroke(65, 250, 219);
+    strokeWeight(2);
+    noFill();
+    rect(width/2, height/2, 130, 65);
+    if(mouseIsPressed)
+    {
+    state = "title"
+    money = 0;
+    whatDType = 0;
+    menuSlot = 0;
+    slotVal = [itemVal[0], itemVal[0], itemVal[0], itemVal[0], itemVal[0], itemVal[0], itemVal[0], itemVal[0]];
+    ingredientCount = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    ovenContents = [0, 0 ,0];
+    bowlContents = [0, 0 ,0];
+    key1 = false;
+    key2 = false;
+    imgslot = [0, 0, 0, 0, 0, 0, 0, 0];
+    bookpg = 0;
+    }
     }
 
 }
